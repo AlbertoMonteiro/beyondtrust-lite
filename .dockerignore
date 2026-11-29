@@ -1,0 +1,11 @@
+*
+!BeyondTrust.Lite/
+!Directory.Build.props
+!Directory.Packages.props
+!LICENSE.txt
+!THIRD-PARTY-NOTICES.txt
+!global.json
+!nuget.config
+**/bin/
+**/obj/
+**/.data/

@@ -1,0 +1,17 @@
+bin/
+obj/
+artifacts/
+TestResults/
+
+# Simulator database
+.data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Editors and local tool settings
+.vs/
+.vscode/
+.idea/
+*.user

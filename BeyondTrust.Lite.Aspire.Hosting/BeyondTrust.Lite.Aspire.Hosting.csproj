@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Description>An unofficial Aspire integration that runs BeyondTrust Lite, a local simulator of the BeyondTrust Secrets Safe API, for development and CI. Not affiliated with BeyondTrust.</Description>
+    <Authors>Alberto Monteiro</Authors>
+    <Copyright>Copyright © 2026 Alberto Monteiro</Copyright>
+    <PackageTags>aspire;integration;hosting;beyondtrust;secrets-safe;simulator</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/AlbertoMonteiro/beyondtrust-lite</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AlbertoMonteiro/beyondtrust-lite</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <!-- Keeps local paths out of the assemblies even outside a git checkout. -->
+    <PathMap>$(MSBuildThisFileDirectory)=/_/BeyondTrust.Lite.Aspire.Hosting/</PathMap>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <!-- Outside a git checkout MinVer only warns and uses the default version. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MINVER1001</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting" />
+    <PackageReference Include="MinVer" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

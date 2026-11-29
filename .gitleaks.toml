@@ -1,0 +1,11 @@
+title = "BeyondTrust Lite"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic values of the simulator seed and tests"
+regexes = [
+  '''^lite-secret-(provisioner|operator|readonly|no-group)$''',
+  '''^lite-synthetic-value$''',
+]

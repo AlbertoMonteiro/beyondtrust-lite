@@ -1,0 +1,61 @@
+name: Gitleaks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Always the whole history: a range depends on the event, and an empty one would pass silently.
+      - name: Gitleaks
+        env:
+          GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.24.3
+        run: |
+          status=0
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+            "$GITLEAKS_IMAGE" git /repo --config /repo/.gitleaks.toml --log-opts="--full-history --all -m" \
+            --redact --verbose --no-banner --no-color > "$RUNNER_TEMP/gitleaks.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/gitleaks.log"
+          if [ "$status" -ne 0 ]; then
+            echo "::error::Gitleaks found something or failed (exit code $status)."
+            exit 1
+          fi
+          if ! grep -qE '(^|[^0-9])[1-9][0-9]* commits scanned' "$RUNNER_TEMP/gitleaks.log"; then
+            echo "::error::Gitleaks did not scan any commit."
+            exit 1
+          fi
+
+      # Optional: the repository secret FORBIDDEN_NAMES has one regex (grep -E) per line with names that must never be
+      # published. Neither the regexes nor the matched text are printed.
+      - name: Forbidden names
+        if: always()
+        env:
+          FORBIDDEN_NAMES: ${{ secrets.FORBIDDEN_NAMES }}
+        run: |
+          printf '%s\n' "$FORBIDDEN_NAMES" | tr -d '\r' | sed '/^[[:space:]]*$/d' > "$RUNNER_TEMP/forbidden.txt"
+          if [ ! -s "$RUNNER_TEMP/forbidden.txt" ]; then
+            echo "FORBIDDEN_NAMES is not set; skipping."
+            exit 0
+          fi
+          git fetch --quiet --force --tags origin
+          git log --all -m -p --text --format='%an %ae %cn %ce %B' > "$RUNNER_TEMP/history.txt"
+          git for-each-ref --format='%(refname) %(taggername) %(taggeremail) %(contents)' >> "$RUNNER_TEMP/history.txt"
+          status=0
+          grep -qaiE -f "$RUNNER_TEMP/forbidden.txt" "$RUNNER_TEMP/history.txt" 2>/dev/null || status=$?
+          rm "$RUNNER_TEMP/forbidden.txt" "$RUNNER_TEMP/history.txt"
+          case $status in
+            0) echo "::error::A forbidden name was found in the history."; exit 1 ;;
+            1) echo "No forbidden name found." ;;
+            *) echo "::error::FORBIDDEN_NAMES has an invalid regex."; exit 1 ;;
+          esac

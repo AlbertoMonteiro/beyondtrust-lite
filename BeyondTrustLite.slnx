@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="ENDPOINTS.md" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="BeyondTrust.Contract.Tests/BeyondTrust.Contract.Tests.csproj" />
+  <Project Path="BeyondTrust.Lite.AppHost/BeyondTrust.Lite.AppHost.csproj" />
+  <Project Path="BeyondTrust.Lite.Aspire.Hosting.Tests/BeyondTrust.Lite.Aspire.Hosting.Tests.csproj" />
+  <Project Path="BeyondTrust.Lite.Aspire.Hosting/BeyondTrust.Lite.Aspire.Hosting.csproj" />
+  <Project Path="BeyondTrust.Lite/BeyondTrust.Lite.csproj" />
+</Solution>
