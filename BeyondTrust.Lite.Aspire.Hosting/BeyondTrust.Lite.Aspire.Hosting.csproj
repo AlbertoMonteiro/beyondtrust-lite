@@ -14,6 +14,7 @@
     <PackageTags>aspire;integration;hosting;beyondtrust;secrets-safe;simulator</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageProjectUrl>https://github.com/AlbertoMonteiro/beyondtrust-lite</PackageProjectUrl>
     <RepositoryUrl>https://github.com/AlbertoMonteiro/beyondtrust-lite</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -42,6 +43,7 @@
 
   <ItemGroup>
     <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\icon.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
