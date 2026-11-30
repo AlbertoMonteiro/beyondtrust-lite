@@ -74,7 +74,7 @@ jobs:
         run: dotnet pack BeyondTrust.Lite.Aspire.Hosting -c Release --output artifacts
 
       - name: Check that the package version is the tag
-        run: test -f "artifacts/BeyondTrust.Lite.Aspire.Hosting.${GITHUB_REF_NAME#v}.nupkg"
+        run: test -f "artifacts/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting.${GITHUB_REF_NAME#v}.nupkg"
 
   image:
     needs: test
@@ -137,7 +137,7 @@ jobs:
         run: dotnet pack BeyondTrust.Lite.Aspire.Hosting -c Release --output artifacts
 
       - name: Check that the package version is the tag
-        run: test -f "artifacts/BeyondTrust.Lite.Aspire.Hosting.${GITHUB_REF_NAME#v}.nupkg"
+        run: test -f "artifacts/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting.${GITHUB_REF_NAME#v}.nupkg"
 
       - name: NuGet login (OIDC → temporary API key)
         uses: NuGet/login@v1
@@ -149,4 +149,4 @@ jobs:
       - name: NuGet push
         env:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
-        run: dotnet nuget push "artifacts/BeyondTrust.Lite.Aspire.Hosting.${GITHUB_REF_NAME#v}.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        run: dotnet nuget push "artifacts/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting.${GITHUB_REF_NAME#v}.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json

@@ -12,8 +12,8 @@ real credential.
 
 ## 📦 NuGet Package
 
-[![NuGet](https://img.shields.io/nuget/v/BeyondTrust.Lite.Aspire.Hosting.svg)](https://www.nuget.org/packages/BeyondTrust.Lite.Aspire.Hosting/)
-[![Downloads](https://img.shields.io/nuget/dt/BeyondTrust.Lite.Aspire.Hosting.svg)](https://www.nuget.org/packages/BeyondTrust.Lite.Aspire.Hosting/)
+[![NuGet](https://img.shields.io/nuget/v/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting.svg)](https://www.nuget.org/packages/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting/)
+[![Downloads](https://img.shields.io/nuget/dt/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting.svg)](https://www.nuget.org/packages/AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting/)
 
 ## ✨ Features
 
@@ -29,7 +29,7 @@ real credential.
 ### Option 1: Aspire
 
 ```powershell
-dotnet add package BeyondTrust.Lite.Aspire.Hosting
+dotnet add package AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting
 ```
 
 ```csharp
@@ -202,7 +202,7 @@ The test that creates users and groups only runs with `BT_ALLOW_PROVISIONING=tru
 | Project | Content |
 |---|---|
 | `BeyondTrust.Lite` | The simulator |
-| `BeyondTrust.Lite.Aspire.Hosting` | The Aspire integration (NuGet package) |
+| `BeyondTrust.Lite.Aspire.Hosting` | The Aspire integration (NuGet package `AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting`) |
 | `BeyondTrust.Lite.AppHost` | Sample AppHost |
 | `BeyondTrust.Contract.Tests` | Tests of the simulator |
 | `BeyondTrust.Lite.Aspire.Hosting.Tests` | Tests of the integration |

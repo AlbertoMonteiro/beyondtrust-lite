@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <PackageId>AlbertoMonteiro.BeyondTrustLite.Aspire.Hosting</PackageId>
     <Description>An unofficial Aspire integration that runs BeyondTrust Lite, a local simulator of the BeyondTrust Secrets Safe API, for development and CI. Not affiliated with BeyondTrust.</Description>
     <Authors>Alberto Monteiro</Authors>
     <Copyright>Copyright © 2026 Alberto Monteiro</Copyright>
